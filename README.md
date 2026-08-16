@@ -12,7 +12,7 @@ Urban planning and design, which assist in generating urban design projects, sho
 
 | 目录 | 职责 |
 |---|---|
-| `docs/` | 产品、规格、架构、决策与研究记录；所有开发从这里开始 |
+| `docs/` | 产品、规格、架构、决策与研究记录 |
 | `apps/` | 用户界面应用 |
 | `services/` | API、检索服务与 Agent 编排 |
 | `packages/` | 可复用领域模型、RAG 能力与数据契约 |
