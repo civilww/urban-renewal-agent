@@ -1,0 +1,16 @@
+# Sensitive and generated data
+data/raw/
+data/processed/
+*.env
+.env.*
+!*.env.example
+
+# Local indexes and caches
+.cache/
+.venv/
+node_modules/
+__pycache__/
+
+# Local editor files
+.DS_Store
+Thumbs.db

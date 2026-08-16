@@ -1,0 +1,3 @@
+# Supplementary test dependency required by the installed Starlette test client.
+# Install with: pip install -e ".[dev]" -r requirements-test.txt
+httpx2>=2.10,<3.0
