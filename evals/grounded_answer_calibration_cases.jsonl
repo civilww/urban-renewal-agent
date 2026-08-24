@@ -1,0 +1,2 @@
+{"id":"calibration-001","query":"不存在的城市更新规范XYZ-999","city":"上海市","expected_status":"insufficient_evidence","required_title_fragments":[],"note":"低分纯语义近邻必须拒答且不调用模型。"}
+{"id":"calibration-002","query":"国土空间规划一张图实施监督信息系统技术规范主要服务什么","city":"上海市","expected_status":"grounded","required_title_fragments":["国土空间规划","一张图"],"note":"保留有效语义依据，并验证一次引用格式修复。"}

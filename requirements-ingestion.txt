@@ -1,0 +1,4 @@
+# Local document parsers used by Spec 0003.
+pypdf>=5.0,<6.0
+python-docx>=1.1,<2.0
+python-pptx>=1.0,<2.0

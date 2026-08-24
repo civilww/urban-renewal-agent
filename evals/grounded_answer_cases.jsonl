@@ -1,0 +1,6 @@
+{"id":"eval-001","query":"居住区公共服务设施如何配置","city":"上海市","expected_status":"grounded","required_title_fragments":["城市居住区规划设计标准"],"note":"语义召回后应回查国家标准。"}
+{"id":"eval-002","query":"中华人民共和国城乡规划法第十条","city":"上海市","expected_status":"grounded","required_title_fragments":["中华人民共和国城乡规划法"],"note":"文件线索与法律条款号共同定位；不将工程建设标准误作法律条文结构。"}
+{"id":"eval-003","query":"第十条","city":"上海市","expected_status":"clarification_needed","required_title_fragments":[],"note":"多文件共有条款号，必须要求补充文件线索。"}
+{"id":"eval-004","query":"不存在的城市更新规范XYZ-999","city":"上海市","expected_status":"insufficient_evidence","required_title_fragments":[],"note":"无依据时必须拒答。"}
+{"id":"eval-005","query":"市级国土空间总体规划编制指南的发布文号是什么","city":"上海市","expected_status":"grounded","required_title_fragments":["市级国土空间总体规划编制指南"],"note":"应从已审核指南中返回依据。"}
+{"id":"eval-006","query":"国土空间规划一张图实施监督信息系统技术规范主要服务什么","city":"上海市","expected_status":"grounded","required_title_fragments":["国土空间规划","一张图"],"note":"以国家标准为依据，验证语义与标题线索。"}

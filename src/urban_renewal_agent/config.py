@@ -3,7 +3,23 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from os import getenv
+from os import environ, getenv
+from pathlib import Path
+
+
+def load_local_dotenv(path: Path = Path(".env")) -> None:
+    """Load missing environment values from a local .env file without overriding the system."""
+
+    if not path.is_file():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        if key.isidentifier() and key not in environ:
+            environ[key] = value.strip().strip(chr(34)).strip(chr(39))
 
 
 @dataclass(frozen=True)
@@ -31,7 +47,8 @@ class AppSettings:
 
     @classmethod
     def from_environment(cls) -> AppSettings:
-        raw_dimension = getenv("MILVUS_VECTOR_DIM")
+        load_local_dotenv()
+        raw_dimension = getenv("MILVUS_VECTOR_DIM", "512")
         return cls(
             mysql=MysqlSettings(
                 host=getenv("MYSQL_HOST", "127.0.0.1"),
@@ -44,7 +61,7 @@ class AppSettings:
             milvus=MilvusSettings(
                 uri=getenv("MILVUS_URI", "http://127.0.0.1:19530"),
                 database=getenv("MILVUS_DATABASE", "urban_renewal_agent"),
-                collection=getenv("MILVUS_COLLECTION", "document_chunks_v1"),
+                collection=getenv("MILVUS_COLLECTION", "document_chunks_bge_small_zh_v1"),
                 vector_dim=int(raw_dimension) if raw_dimension else None,
             ),
         )
