@@ -57,11 +57,15 @@ _ACTIVE_POLICY_CHUNKS_STATEMENT = """
         c.content,
         d.city,
         d.document_type,
-        d.status
+        d.status,
+        d.review_status,
+        d.evidence_layer
     FROM document_chunks AS c
     INNER JOIN document_versions AS v ON v.id = c.document_version_id
     INNER JOIN documents AS d ON d.id = v.document_id
     WHERE d.status = 'active'
+      AND d.review_status = 'approved'
+      AND d.evidence_layer = 'policy_compliance'
     ORDER BY d.title ASC, c.ordinal ASC
 """
 
@@ -77,6 +81,6 @@ def _row_to_vector_source(row: tuple[Any, ...]) -> VectorSourceChunk:
         city=str(row[4]),
         document_type=str(row[5]),
         document_status=str(row[6]),
-        review_status="approved",
-        evidence_layer="policy_compliance",
+        review_status=str(row[7]),
+        evidence_layer=str(row[8]),
     )

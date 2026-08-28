@@ -1,0 +1,43 @@
+{
+  "run_state": "completed",
+  "passed_count": 6,
+  "total_count": 6,
+  "results": [
+    {
+      "case_id": "eval-001",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-002",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-003",
+      "passed": true,
+      "actual_status": "clarification_needed",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-004",
+      "passed": true,
+      "actual_status": "insufficient_evidence",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-005",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-006",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    }
+  ]
+}

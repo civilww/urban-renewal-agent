@@ -79,12 +79,14 @@ class MysqlIngestionRepository:
         cursor.execute(
             """
             INSERT INTO documents
-                (id, title, document_type, city, issuer, document_number, source_url, status, last_verified_at)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                (id, title, document_type, city, issuer, document_number, source_url, status,
+                 review_status, evidence_layer, last_verified_at)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             ON DUPLICATE KEY UPDATE
                 title = VALUES(title), document_type = VALUES(document_type), city = VALUES(city),
                 issuer = VALUES(issuer), document_number = VALUES(document_number),
                 source_url = VALUES(source_url), status = VALUES(status),
+                review_status = VALUES(review_status), evidence_layer = VALUES(evidence_layer),
                 last_verified_at = VALUES(last_verified_at)
             """,
             (
@@ -96,6 +98,8 @@ class MysqlIngestionRepository:
                 document.document_number,
                 document.source_url,
                 document.status,
+                document.review_status,
+                document.evidence_layer,
                 document.last_verified_at,
             ),
         )

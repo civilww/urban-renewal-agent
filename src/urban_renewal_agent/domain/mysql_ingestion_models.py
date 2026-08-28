@@ -42,6 +42,8 @@ class MysqlDocumentWrite:
     document_number: str | None
     source_url: str
     status: str
+    review_status: str
+    evidence_layer: str
     last_verified_at: date | None
     version_id: str
     file_name: str

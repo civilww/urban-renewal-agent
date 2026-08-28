@@ -42,7 +42,6 @@ class MilvusSettings:
 @dataclass(frozen=True)
 class AppSettings:
     mysql: MysqlSettings
-    redis_url: str
     milvus: MilvusSettings
 
     @classmethod
@@ -57,7 +56,6 @@ class AppSettings:
                 user=getenv("MYSQL_USER", ""),
                 password=getenv("MYSQL_PASSWORD", ""),
             ),
-            redis_url=getenv("REDIS_URL", "redis://127.0.0.1:6379/0"),
             milvus=MilvusSettings(
                 uri=getenv("MILVUS_URI", "http://127.0.0.1:19530"),
                 database=getenv("MILVUS_DATABASE", "urban_renewal_agent"),

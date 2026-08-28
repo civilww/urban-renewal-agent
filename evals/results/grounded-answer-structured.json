@@ -1,0 +1,19 @@
+{
+  "run_state": "completed",
+  "passed_count": 2,
+  "total_count": 2,
+  "results": [
+    {
+      "case_id": "calibration-001",
+      "passed": true,
+      "actual_status": "insufficient_evidence",
+      "reasons": []
+    },
+    {
+      "case_id": "calibration-002",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    }
+  ]
+}

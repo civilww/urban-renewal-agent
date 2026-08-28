@@ -25,6 +25,8 @@ class MysqlVectorSourceRepositoryTests(unittest.TestCase):
                     "全国",
                     "standard",
                     "active",
+                    "approved",
+                    "policy_compliance",
                 )
             ]
         )
@@ -34,6 +36,8 @@ class MysqlVectorSourceRepositoryTests(unittest.TestCase):
         self.assertEqual(sources[0].review_status, "approved")
         self.assertEqual(sources[0].evidence_layer, "policy_compliance")
         self.assertIn("WHERE d.status = 'active'", connection.statement)
+        self.assertIn("d.review_status = 'approved'", connection.statement)
+        self.assertIn("d.evidence_layer = 'policy_compliance'", connection.statement)
         self.assertTrue(connection.closed)
 
 

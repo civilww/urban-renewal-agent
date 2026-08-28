@@ -51,6 +51,8 @@ class MysqlWritePlanTests(unittest.TestCase):
         document = plan.documents[0]
         self.assertEqual(document.document_id, "policy-001")
         self.assertEqual(document.city, "全国")
+        self.assertEqual(document.review_status, "approved")
+        self.assertEqual(document.evidence_layer, "policy_compliance")
         self.assertEqual(document.sections[0].clause_label, "第十条")
 
     def test_document_hash_mismatch_is_rejected_before_database_connection(self) -> None:
@@ -100,6 +102,12 @@ class MysqlIngestionRepositoryTests(unittest.TestCase):
         self.assertEqual(connection.commit_count, 1)
         self.assertEqual(connection.rollback_count, 0)
         self.assertTrue(connection.closed)
+        document_write = next(
+            parameters
+            for query, parameters in connection.executed
+            if "INSERT INTO documents" in query
+        )
+        self.assertEqual(document_write[8:10], ("approved", "policy_compliance"))
 
     def test_failed_sql_write_rolls_back_and_records_failure(self) -> None:
         """A failed SQL statement rolls back the document then commits its failure audit."""
@@ -281,6 +289,8 @@ def _document_write() -> MysqlDocumentWrite:
         document_number="测试令第1号",
         source_url="https://example.com/policy",
         status="active",
+        review_status="approved",
+        evidence_layer="policy_compliance",
         last_verified_at=None,
         version_id="version-001",
         file_name="测试规划文件.txt",

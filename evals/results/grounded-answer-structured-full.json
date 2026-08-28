@@ -1,0 +1,48 @@
+{
+  "run_state": "completed",
+  "passed_count": 5,
+  "total_count": 6,
+  "results": [
+    {
+      "case_id": "eval-001",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-002",
+      "passed": false,
+      "actual_status": "insufficient_evidence",
+      "reasons": [
+        "expected status grounded, got insufficient_evidence",
+        "grounded answer had no evidence cards",
+        "grounded answer had no chunk_id citation",
+        "no citation title contained required fragment: 城市居住区规划设计标准"
+      ]
+    },
+    {
+      "case_id": "eval-003",
+      "passed": true,
+      "actual_status": "clarification_needed",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-004",
+      "passed": true,
+      "actual_status": "insufficient_evidence",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-005",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-006",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    }
+  ]
+}

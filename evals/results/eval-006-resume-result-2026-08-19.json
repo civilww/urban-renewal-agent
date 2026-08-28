@@ -1,0 +1,13 @@
+{
+  "run_state": "completed",
+  "passed_count": 1,
+  "total_count": 1,
+  "results": [
+    {
+      "case_id": "eval-006",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    }
+  ]
+}

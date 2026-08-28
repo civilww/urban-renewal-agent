@@ -1,0 +1,50 @@
+{
+  "run_state": "completed",
+  "passed_count": 4,
+  "total_count": 6,
+  "results": [
+    {
+      "case_id": "eval-001",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-002",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-003",
+      "passed": true,
+      "actual_status": "clarification_needed",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-004",
+      "passed": false,
+      "actual_status": "citation_validation_failed",
+      "reasons": [
+        "expected status insufficient_evidence, got citation_validation_failed",
+        "insufficient-evidence response did not say cannot confirm",
+        "insufficient-evidence response unexpectedly included evidence cards"
+      ]
+    },
+    {
+      "case_id": "eval-005",
+      "passed": true,
+      "actual_status": "grounded",
+      "reasons": []
+    },
+    {
+      "case_id": "eval-006",
+      "passed": false,
+      "actual_status": "citation_validation_failed",
+      "reasons": [
+        "expected status grounded, got citation_validation_failed",
+        "grounded answer had no chunk_id citation"
+      ]
+    }
+  ]
+}

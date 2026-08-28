@@ -99,6 +99,8 @@ def _build_document_write(
         document_number=_optional_text(metadata.get("document_number")),
         source_url=_required(metadata, "official_source_url"),
         status=_required(metadata, "document_status"),
+        review_status=_required(metadata, "review_status"),
+        evidence_layer=_required(metadata, "layer"),
         last_verified_at=_optional_date(metadata.get("reviewed_at")),
         version_id=version_id,
         file_name=_required(parsed_document, "file_name"),

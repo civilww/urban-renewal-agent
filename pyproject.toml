@@ -20,7 +20,13 @@ dependencies = [
 embeddings = [
   "sentence-transformers>=3.0,<4.0",
 ]
+ingestion = [
+  "pypdf>=5.0,<6.0",
+  "python-docx>=1.1,<2.0",
+  "python-pptx>=1.0,<2.0",
+]
 dev = [
+  "httpx2>=2.10,<3.0",
   "pytest>=8.0,<9.0",
   "ruff>=0.4,<1.0",
 ]
