@@ -22,12 +22,6 @@
 | `scripts/` | 数据校验、PPT 处理和训练预演脚本 |
 | `data/training/` | 训练样例与说明 |
 
-## 建议从这里看
-
-- [项目行动手册](docs/project/agent-backend-action-handbook.md)
-- [A2A 协作规格](docs/specs/0019-m1-a2a-coordinator-policy-minimum.md)
-- [PPT 交付规格](docs/specs/0021-a5-pptx-delivery.md)
-- [本地开发说明](docs/project/local-development.md)
 
 ## 本地验证
 
