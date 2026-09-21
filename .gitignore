@@ -23,3 +23,8 @@ data/local/
 .a5-build/
 tmp-rag-api.*.log
 artifacts/
+
+# Local working notes; keep them out of the public repository.
+task_plan.md
+findings.md
+progress.md
