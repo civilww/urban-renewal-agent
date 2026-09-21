@@ -1,0 +1,15 @@
+.git
+.venv
+.pytest_cache
+.ruff_cache
+__pycache__
+*.py[cod]
+.env
+.env.*
+!*.env.example
+data/raw
+data/processed
+data/local
+tmp-diagram-export
+tmp-*.log
+*.sqlite3

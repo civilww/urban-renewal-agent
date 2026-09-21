@@ -1,6 +1,6 @@
 # Spec 0002：本地数据与混合检索基础
 
-**状态：待确认**  
+**状态：已完成；Redis 方案已取消，当前实现由 Spec 0007–0014 细化**
 **优先级：P0**  
 **依赖：Spec 0001**
 
@@ -15,10 +15,10 @@
 | 组件 | 唯一职责 | 不承担的职责 |
 |---|---|---|
 | MySQL | 文档、版本、元数据、知识卡、引用关系、关键词检索的事实源 | 不存向量索引、不做缓存 |
-| Redis | 热门查询结果缓存；以后可扩展为异步任务状态 | 不作为任何知识或文档的唯一来源 |
+| Redis | 当前 Demo 不使用；缓存能力需未来先立新规格 | 不作为任何知识或文档的唯一来源 |
 | Milvus | 已解析文档分块的向量及供过滤用的冗余检索字段 | 不作为文档版本和业务元数据的事实源 |
 
-Milvus 第一阶段创建 `document_chunks_v1` 集合，但不写入数据；等模拟文档准备好后，由文档处理模块写入。
+Milvus 当前使用 `document_chunks_bge_small_zh_v1` 集合；已审核、现行、政策合规文本块经 BGE 嵌入后写入，检索结果必须回查 MySQL。
 
 ## 3. 支持格式
 
@@ -57,7 +57,7 @@ Milvus 第一阶段创建 `document_chunks_v1` 集合，但不写入数据；等
 
 ### 4.3 Milvus：向量集合
 
-集合 `document_chunks_v1` 至少保存 `chunk_id`、`document_version_id`、`embedding`、`city`、`document_type`、`document_status`、`published_at`。`chunk_id` 与 MySQL 的 `document_chunks` 一一对应。
+集合 `document_chunks_bge_small_zh_v1` 至少保存 `chunk_id`、`document_version_id`、`embedding`、`city`、`document_type`、`document_status`、`published_at`。`chunk_id` 与 MySQL 的 `document_chunks` 一一对应。
 
 ## 5. 检索流程
 
@@ -73,14 +73,13 @@ flowchart LR
   K --> C[引用校验]
   M --> C
   C --> A[受约束回答与依据卡]
-  A --> Cache[Redis 缓存]
 ```
 
 当 Milvus 为空或不可用时，系统必须退化为 MySQL 知识卡/关键词检索，并明确记录该状态；不能静默伪装成混合检索。
 
 ## 6. 验收标准
 
-1. 三个本地组件各自拥有明确职责，业务事实不依赖 Redis 或 Milvus 独占保存。
+1. MySQL 与 Milvus 各自拥有明确职责，业务事实不依赖 Milvus 独占保存。
 2. 在没有文档的初始状态，基础知识卡仍可返回带来源的答案；政策问题返回资料不足。
 3. 文档入库后，每个检索片段可回溯 MySQL 中的文档版本、页码/条款或幻灯片页码。
 4. 基础问题和文档问题分别走可观测的检索路径，审计记录能表明使用了哪些来源。
@@ -94,6 +93,6 @@ flowchart LR
 
 ## 8. 待确认事项
 
-1. 在已有 MySQL、Redis、Milvus 中创建隔离资源，还是使用 Docker Compose 建一套仅供 Demo 使用的本地服务？
-2. MySQL、Redis、Milvus 的版本和本机连接参数是什么？密钥仅写入本地 `.env`，不提交仓库。
+1. 在已有 MySQL、Milvus 中创建隔离资源，还是使用 Docker Compose 建一套仅供 Demo 使用的本地服务？
+2. MySQL、Milvus 的版本和本机连接参数是什么？密钥仅写入本地 `.env`，不提交仓库。
 3. 基础规范知识卡，首版是否先手工录入 5 条带出处的样例？

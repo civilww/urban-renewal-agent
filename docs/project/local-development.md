@@ -4,7 +4,7 @@
 
 - Python 3.10.9
 - 本项目隔离环境：`.venv/`
-- 测试：`75 passed`
+- 测试：`77 passed`
 - 静态检查：`ruff check src tests evals` 通过
 
 ## 依赖安装
@@ -31,7 +31,7 @@ python -m venv .venv
 ## 配置本地资源
 
 1. 复制 `.env.example` 为 `.env`，只在本机填写账户密码；`.env` 不进入 Git。
-2. 使用隔离资源：MySQL 数据库 `urban_renewal_agent`、Milvus 数据库 `urban_renewal_agent`、Redis 专属空数据库编号。
+2. 使用隔离资源：MySQL 数据库 `urban_renewal_agent` 与 Milvus 数据库 `urban_renewal_agent`。当前 Demo 不使用 Redis。
 3. 先运行预检：
 
 ```powershell

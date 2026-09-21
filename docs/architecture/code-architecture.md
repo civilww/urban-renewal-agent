@@ -1,5 +1,7 @@
 # Urban Renewal Agent 代码结构图
 
+> **历史快照，勿作为当前代码导览。** 此图生成于 2026-08-18，仍包含已移除的 Redis 模块和当时尚未完成的 API 链路。当前实现请使用 [`urban-renewal-agent-current-architecture.html`](urban-renewal-agent-current-architecture.html) 与 CodeGraph。
+
 > 生成日期：2026-08-18。覆盖范围：`src/urban_renewal_agent/` 全部 17 个 py 文件、`scripts/init_resources.py`、`tests/unit/` 7 个测试文件。
 > 可视化版：同目录 `code-architecture.html`，双击用浏览器打开即可交互查看（需联网加载 mermaid.js）。
 > PNG 版（高清，可放大）：`code-architecture-1-overview.png`、`code-architecture-2a-document-ingestion-chain.png`、`code-architecture-2b-mysql-write-chain.png`、`code-architecture-3a-retrieval-and-cache.png`、`code-architecture-3b-api-and-resources.png`。

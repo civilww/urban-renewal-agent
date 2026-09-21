@@ -1,0 +1,19 @@
+{
+  "schema_version": "cityagent.report-task.v1",
+  "business_status": "draft_ready",
+  "synthetic_demo": true,
+  "draft": {
+    "version": 1,
+    "audience": "非技术听众",
+    "template_preference": null,
+    "pages": [
+      {"title": "城市更新政策汇报", "body": "非技术听众", "notes": "内容稿，非 PPTX 文件。", "citation_ids": []},
+      {"title": "问题与适用范围", "body": "仅使用输入的已验收政策依据；地方覆盖范围需人工核验。", "notes": "不新增事实。", "citation_ids": []},
+      {"title": "已验收政策结论", "body": "应合理配置公共服务设施。〔chunk-001〕", "notes": "合成联调结论。", "citation_ids": ["chunk-001"]},
+      {"title": "依据与来源", "body": "来源清单见本内容稿附带快照。", "notes": "不改写来源。", "citation_ids": ["chunk-001"]},
+      {"title": "资料缺口与下一步", "body": "请人工核验项目所在地的补充政策与适用条件。", "notes": "不将资料缺口表述为政策结论。", "citation_ids": []},
+      {"title": "交付前核验", "body": "核对逐页引用、听众与模板，再进入文件生成。", "notes": "合成联调样例。", "citation_ids": []}
+    ]
+  },
+  "source_snapshot": [{"chunk_id": "chunk-001", "title": "示例依据"}]
+}

@@ -2,7 +2,7 @@
 
 面向上海城市更新场景的、可溯源的大模型应用 Demo。
 
-阶段 4“可溯源问答”已完成：6 题真实验收全部通过。2026-08-24 启动的可信性与运行硬化（审核元数据持久化、向量索引真实过滤、API 运行时复用）已于 2026-08-27 完成真实验证。下一步按计划进入阶段 5 Web Demo，先确认 `urban-renewal-agent-demo/06-open-decisions.md` 中的关键决策。
+阶段 4“可溯源问答”已完成：6 题真实验收全部通过。可信性与运行硬化（审核元数据持久化、向量索引真实过滤、API 运行时复用）已于 2026-08-27 完成真实验证。阶段 5 Web Demo 尚未启动；开始前需先确认独立的 Web Demo 规格。
 
 ## 当前目标
 
@@ -15,9 +15,7 @@
 | 目录 | 职责 |
 |---|---|
 | `docs/` | 产品、规格、架构、决策与研究记录；所有开发从这里开始 |
-| `apps/` | 用户界面应用 |
-| `services/` | API、检索服务与 Agent 编排 |
-| `packages/` | 可复用领域模型、RAG 能力与数据契约 |
+| `src/` | 当前 Python 后端：API、用例、领域契约与外部适配器 |
 | `data/` | 不可提交的原始资料与可提交的脱敏样例说明 |
 | `evals/` | RAG 评测集、评测脚本与结果 |
 | `tests/` | 自动化测试 |
@@ -62,5 +60,5 @@
 - [阶段 4 最终验收（6/6 通过）](docs/project/phase-4-final-acceptance-2026-08-19.md)
 - [可信元数据与 API 运行时硬化规格](docs/specs/0014-trusted-metadata-and-api-runtime.md)
 - [硬化真实验证（2026-08-27）](docs/project/trusted-metadata-runtime-real-verification-2026-08-27.md)
-- [架构概览](docs/architecture/overview.md)
+- [架构概览](docs/architecture/overview.md)`n- [当前交互式架构图](docs/architecture/urban-renewal-agent-current-architecture.html)
 - [开发约定](AGENTS.md)

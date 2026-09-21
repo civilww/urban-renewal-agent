@@ -18,3 +18,8 @@ Thumbs.db
 # Local diagram/browser export artifacts (may contain browser session state)
 tmp-diagram-export/
 .pytest_cache/
+# Local runtime state and generated report-build intermediates
+data/local/
+.a5-build/
+tmp-rag-api.*.log
+artifacts/

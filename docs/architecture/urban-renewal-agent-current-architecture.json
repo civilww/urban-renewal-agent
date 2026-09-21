@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Urban Renewal Agent：当前可信政策 RAG 架构",
+    "output": "urban-renewal-agent-current-architecture.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "ingestion-path",
+        "label": "资料入库与审核",
+        "focus": [
+          "source-files",
+          "ingestion",
+          "review-gate",
+          "mysql",
+          "milvus"
+        ],
+        "note": "政策资料先经解析与人工审核；只有合格的现行政策文本块才进入向量索引。"
+      },
+      {
+        "id": "retrieval-path",
+        "label": "检索与依据回查",
+        "focus": [
+          "user",
+          "api",
+          "hybrid",
+          "mysql",
+          "milvus"
+        ],
+        "note": "精确检索与语义召回融合后，所有展示依据均回到 MySQL 核验。"
+      },
+      {
+        "id": "answer-safety",
+        "label": "受约束回答",
+        "focus": [
+          "api",
+          "hybrid",
+          "grounded",
+          "llm"
+        ],
+        "note": "模型只能使用本次依据卡；程序校验结构化引用后才返回回答。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "source-files",
+      "type": "external",
+      "label": "公开或授权资料",
+      "sublabel": "txt / pdf / md / docx / pptx",
+      "pos": [
+        40,
+        90
+      ],
+      "size": [
+        155,
+        66
+      ]
+    },
+    {
+      "id": "ingestion",
+      "type": "backend",
+      "label": "文档入库服务",
+      "sublabel": "解析、章节条切分、切块",
+      "pos": [
+        270,
+        90
+      ],
+      "size": [
+        170,
+        66
+      ]
+    },
+    {
+      "id": "review-gate",
+      "type": "security",
+      "label": "人工审核门槛",
+      "sublabel": "approved + active + policy_compliance",
+      "pos": [
+        520,
+        90
+      ],
+      "size": [
+        192,
+        66
+      ]
+    },
+    {
+      "id": "mysql",
+      "type": "database",
+      "label": "MySQL 事实源",
+      "sublabel": "文档、版本、条款、文本块、审核元数据",
+      "pos": [
+        800,
+        72
+      ],
+      "size": [
+        190,
+        78
+      ]
+    },
+    {
+      "id": "milvus",
+      "type": "database",
+      "label": "Milvus 语义索引",
+      "sublabel": "BGE 512 维；只存向量与回查键",
+      "pos": [
+        800,
+        220
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "user",
+      "type": "external",
+      "label": "规划师 / 汇报人员",
+      "sublabel": "输入城市与政策问题",
+      "pos": [
+        40,
+        410
+      ],
+      "size": [
+        155,
+        66
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI 接口",
+      "sublabel": "/search · /hybrid-search · /answer",
+      "pos": [
+        270,
+        410
+      ],
+      "size": [
+        190,
+        66
+      ]
+    },
+    {
+      "id": "hybrid",
+      "type": "backend",
+      "label": "混合检索服务",
+      "sublabel": "精确检索 + 语义召回 + RRF + 回查",
+      "pos": [
+        545,
+        410
+      ],
+      "size": [
+        205,
+        66
+      ]
+    },
+    {
+      "id": "grounded",
+      "type": "security",
+      "label": "受约束回答服务",
+      "sublabel": "严格 JSON、引用 ID 校验、一次修复",
+      "pos": [
+        825,
+        410
+      ],
+      "size": [
+        190,
+        66
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "兼容大模型服务",
+      "sublabel": "DeepSeek / OpenAI-compatible",
+      "pos": [
+        1050,
+        410
+      ],
+      "size": [
+        175,
+        66
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "本地单用户 Demo",
+      "wraps": [
+        "ingestion",
+        "review-gate",
+        "mysql",
+        "milvus",
+        "api",
+        "hybrid",
+        "grounded"
+      ],
+      "pad": 32
+    }
+  ],
+  "connections": [
+    {
+      "id": "parse",
+      "from": "source-files",
+      "to": "ingestion",
+      "label": "解析并生成可追溯文本块",
+      "variant": "emphasis",
+      "labelAt": [
+        233,
+        170
+      ]
+    },
+    {
+      "id": "review",
+      "from": "ingestion",
+      "to": "review-gate",
+      "label": "提交审核清单"
+    },
+    {
+      "id": "persist",
+      "from": "review-gate",
+      "to": "mysql",
+      "label": "审核后事务性入库",
+      "variant": "security"
+    },
+    {
+      "id": "index",
+      "from": "mysql",
+      "to": "milvus",
+      "label": "仅合格文本块嵌入并索引",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        1035,
+        185
+      ]
+    },
+    {
+      "id": "request",
+      "from": "user",
+      "to": "api",
+      "label": "政策问题",
+      "variant": "emphasis",
+      "labelAt": [
+        232,
+        390
+      ]
+    },
+    {
+      "id": "dispatch",
+      "from": "api",
+      "to": "hybrid",
+      "label": "构造检索请求"
+    },
+    {
+      "id": "keyword",
+      "from": "hybrid",
+      "to": "mysql",
+      "label": "文号 / 标准号 / 条款精确检索",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "semantic",
+      "from": "hybrid",
+      "to": "milvus",
+      "label": "BGE 语义召回",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "evidence",
+      "from": "mysql",
+      "to": "hybrid",
+      "label": "MySQL 证据卡回查",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "answer-context",
+      "from": "hybrid",
+      "to": "grounded",
+      "label": "已核验依据卡"
+    },
+    {
+      "id": "generation",
+      "from": "grounded",
+      "to": "llm",
+      "label": "限定证据的 JSON 提示词",
+      "labelAt": [
+        1033,
+        382
+      ]
+    },
+    {
+      "id": "model-result",
+      "from": "llm",
+      "to": "grounded",
+      "label": "claims + citation_ids JSON",
+      "variant": "dashed",
+      "labelAt": [
+        1033,
+        505
+      ]
+    },
+    {
+      "id": "safe-response",
+      "from": "grounded",
+      "to": "api",
+      "label": "校验通过的回答或安全状态",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "via": [
+        [
+          920,
+          560
+        ],
+        [
+          365,
+          560
+        ]
+      ],
+      "labelAt": [
+        640,
+        560
+      ]
+    },
+    {
+      "id": "display",
+      "from": "api",
+      "to": "user",
+      "label": "答案 + 依据卡",
+      "variant": "emphasis",
+      "labelAt": [
+        232,
+        510
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "事实源",
+      "items": [
+        "MySQL 保存原文、版本、定位与审核元数据",
+        "Milvus 不保存政策原文"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "检索边界",
+      "items": [
+        "条款歧义时要求补充文件线索",
+        "Milvus 不可用时安全降级为关键词检索"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "回答边界",
+      "items": [
+        "无依据时不调用模型",
+        "未知引用 ID 或二次格式失败时拦截模型文本"
+      ]
+    }
+  ]
+}

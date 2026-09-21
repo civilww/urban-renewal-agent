@@ -1,0 +1,151 @@
+name: urban-renewal-agent
+
+services:
+  agent-api:
+    build:
+      context: ..
+      dockerfile: infra/docker/agent.Dockerfile
+    environment:
+      AGENT_TASK_DB: /var/lib/urban-renewal-agent/tasks.sqlite3
+      RAG_API_BASE_URL: http://rag-api:8000
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - agent_tasks:/var/lib/urban-renewal-agent
+    depends_on:
+      rag-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  rag-api:
+    build:
+      context: ..
+      dockerfile: infra/docker/rag.Dockerfile
+    environment:
+      MYSQL_HOST: ${MYSQL_HOST:?set MYSQL_HOST in the Compose env file}
+      MYSQL_PORT: ${MYSQL_PORT:-3306}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-urban_renewal_agent}
+      MYSQL_USER: ${MYSQL_USER:?set MYSQL_USER in the Compose env file}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in the Compose env file}
+      MILVUS_URI: ${MILVUS_URI:?set MILVUS_URI in the Compose env file}
+      MILVUS_DATABASE: ${MILVUS_DATABASE:-urban_renewal_agent}
+      MILVUS_COLLECTION: ${MILVUS_COLLECTION:-document_chunks_bge_small_zh_v1}
+      MILVUS_VECTOR_DIM: ${MILVUS_VECTOR_DIM:-512}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - rag_model_cache:/var/lib/urban-renewal-agent
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  policy-a2a:
+    build:
+      context: ..
+      dockerfile: infra/docker/policy.Dockerfile
+    command: ["python", "-m", "uvicorn", "urban_renewal_agent.multi_agent.api:create_policy_app", "--factory", "--host", "0.0.0.0", "--port", "8011"]
+    environment:
+      CITYAGENT_A2A_SHARED_TOKEN: ${CITYAGENT_A2A_SHARED_TOKEN:?set CITYAGENT_A2A_SHARED_TOKEN in the Compose env file}
+      M1_POLICY_TASK_DB: /var/lib/urban-renewal-agent/policy_tasks.sqlite3
+      M1_POLICY_GENERATION_PATH: ${M1_POLICY_GENERATION_PATH:-rag_answer}
+      M1_POLICY_MODEL_PROVIDER: ${M1_POLICY_MODEL_PROVIDER:-openai_compatible}
+      M1_POLICY_LOCAL_ADAPTER_DIR: ${M1_POLICY_LOCAL_ADAPTER_DIR:-}
+      RAG_API_BASE_URL: http://rag-api:8000
+      M1_POLICY_MODEL_BASE_URL: ${M1_POLICY_MODEL_BASE_URL:-}
+      M1_POLICY_MODEL_API_KEY: ${M1_POLICY_MODEL_API_KEY:-}
+      M1_POLICY_MODEL_ID: ${M1_POLICY_MODEL_ID:-deepseek-flash}
+      M1_POLICY_MODEL_ADAPTER_ID: ${M1_POLICY_MODEL_ADAPTER_ID:-base}
+    ports:
+      - "127.0.0.1:8011:8011"
+    volumes:
+      - policy_a2a_tasks:/var/lib/urban-renewal-agent
+      - ${M1_POLICY_LOCAL_ADAPTER_HOST_DIR:-../artifacts/adapters}:/opt/policy-adapters:ro
+    depends_on:
+      rag-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8011/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  report-a2a:
+    build:
+      context: ..
+      dockerfile: infra/docker/agent.Dockerfile
+    command: ["python", "-m", "uvicorn", "urban_renewal_agent.multi_agent.report_api:create_report_app", "--factory", "--host", "0.0.0.0", "--port", "8013"]
+    environment:
+      CITYAGENT_A2A_SHARED_TOKEN: ${CITYAGENT_A2A_SHARED_TOKEN:?set CITYAGENT_A2A_SHARED_TOKEN in the Compose env file}
+      A4_REPORT_TASK_DB: /var/lib/urban-renewal-agent/report_tasks.sqlite3
+    ports:
+      - "127.0.0.1:8013:8013"
+    volumes:
+      - report_a2a_tasks:/var/lib/urban-renewal-agent
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8013/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  ppt-a5-worker:
+    build:
+      context: ..
+      dockerfile: infra/docker/agent.Dockerfile
+    command: ["python", "-m", "uvicorn", "urban_renewal_agent.multi_agent.ppt_artifact_api:create_ppt_artifact_app", "--factory", "--host", "0.0.0.0", "--port", "8014"]
+    environment:
+      CITYAGENT_A2A_SHARED_TOKEN: ${CITYAGENT_A2A_SHARED_TOKEN:?set CITYAGENT_A2A_SHARED_TOKEN in the Compose env file}
+      A5_PPT_ARTIFACT_DB: /var/lib/urban-renewal-agent/a5_ppt_artifacts.sqlite3
+      A5_PPT_ARTIFACT_ROOT: /var/lib/urban-renewal-artifacts
+    ports:
+      - "127.0.0.1:8014:8014"
+    volumes:
+      - a5_ppt_worker_state:/var/lib/urban-renewal-agent
+      - ../artifacts/a5:/var/lib/urban-renewal-artifacts:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8014/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  coordinator-a2a:
+    build:
+      context: ..
+      dockerfile: infra/docker/agent.Dockerfile
+    command: ["python", "-m", "uvicorn", "urban_renewal_agent.multi_agent.api:create_coordinator_app", "--factory", "--host", "0.0.0.0", "--port", "8012"]
+    environment:
+      CITYAGENT_A2A_SHARED_TOKEN: ${CITYAGENT_A2A_SHARED_TOKEN:?set CITYAGENT_A2A_SHARED_TOKEN in the Compose env file}
+      M1_COORDINATOR_TASK_DB: /var/lib/urban-renewal-agent/coordinator_tasks.sqlite3
+      M1_POLICY_A2A_URL: http://policy-a2a:8011
+      A4_COORDINATOR_REPORT_MAP_DB: /var/lib/urban-renewal-agent/a4_report_mappings.sqlite3
+      A4_REPORT_A2A_URL: http://report-a2a:8013
+    ports:
+      - "127.0.0.1:8012:8012"
+    volumes:
+      - coordinator_a2a_tasks:/var/lib/urban-renewal-agent
+    depends_on:
+      policy-a2a:
+        condition: service_healthy
+      report-a2a:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8012/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  agent_tasks:
+  rag_model_cache:
+  policy_a2a_tasks:
+  coordinator_a2a_tasks:
+  report_a2a_tasks:
+  a5_ppt_worker_state:
